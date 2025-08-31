@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoClean - Serviços de Limpeza Sustentável</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="menu">
+        <div class="logo">
+            <img class="icone" src="fotos/icone folha.png">
+            <h2>Eco<span>Clean</span></h2>
+        </div>
+        <!---Botão de menu para dispositivos móveis-->
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <nav>
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#serviços">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li>
+                    <div class="user-status" id="userStatus">
+                        <span id="userName">Usuário</span>
+                        <button class="btn-logout" id="btnLogout">Sair</button>
+                    </div>
+                    <button class="btn-login" id="btnLogin">Login</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="inicio" id="inicio">
+        <div class="container-esquerdo">
+            <h2>Sustentabilidade que transforma</h2>
+            <p> A verdadeira limpeza vai além da superfície: é sobre cuidar do que realmente importa. Na EcoClean,
+                unimos eficiência e responsabilidade ambiental para oferecer serviços que não apenas limpam, mas
+                preservam. Cada escolha nossa reflete o compromisso com um futuro mais verde e saudável para as
+                próximas gerações.</p>
+        </div>
+        <div class="container-direito" id="agendarBtn">
+            <h3><a href="#agendamento">Faça login e agende sua limpeza hoje!</a></h3>
+        </div>
+    </div>
+
+    <div class="sobre" id="sobre">
+        <h2 class="sobre">Sobre</h2>
+        <p> A EcoClean oferece soluções de limpeza sustentável para residências e escritórios, utilizando produtos
+            biodegradáveis e técnicas de baixo impacto ambiental. Nosso objetivo é promover ambientes mais limpos e
+            saudáveis, enquanto contribuímos para a preservação do planeta. Escolha a EcoClean e faça parte da mudança!</p>
+    </div>
+
+    <div class="serviços" id="serviços">
+        <h2>Serviços</h2>
+        <div class="opções">
+            <div class="serviço1">
+                <img src="fotos/serviço1.png"
+                    alt="Limpeza com produtos biodegradáveis.">
+                <p>Limpeza com produtos biodegradáveis.</p>
+            </div>
+            <div class="serviço2">
+                <img src="fotos/serviço2.png"
+                    alt="Consultoria para práticas de limpeza ambientalmente responsáveis.">
+                <p>Consultoria para práticas de limpeza ambientalmente responsáveis.</p>
+            </div>
+            <div class="serviço3">
+                <img src="fotos/serviço3.png"
+                    alt="Serviços de dedetização para eliminar pragas de forma ecológica.">
+                <p>Serviços de dedetização para eliminar pragas de forma ecológica.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="agendamento" id="agendamento">
+        <h1>Agende sua limpeza</h1>
+        <form id="agendamentoForm">
+            <div class="formulario">
+                <label for="nome">Nome</label>
+                <input id="nome" type="text" placeholder="Nome" required>
+            </div>
+            <div class="formulario">
+                <label for="contato">Contato</label>
+                <input id="contato" type="text" placeholder="contato" required>
+            </div>
+            <div class="formulario">
+                <label for="tipodeserviço">Tipo de serviço</label>
+                <select id="tipodeserviço" name="tipodeserviço" required>
+                    <option value="" disabled selected>Selecione uma opção</option>
+                    <option value="1">Limpeza com produtos biodegradáveis.</option>
+                    <option value="2">Consultoria para práticas de limpeza ambientalmente responsáveis.</option>
+                    <option value="3">Serviços de dedetização para eliminar pragas de forma ecológica.</option>
+                </select>
+            </div>
+            <div class="formulario">
+                <label for="dataehora">Data e hora</label>
+                <input id=dataehora type="datetime-local" placeholder="Data e hora" required>
+            </div>
+            <button type="submit" class="btn">Agendar</button>
+        </form>
+    </div>
+
+    <!--Modal Login/Cadastro-->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Login</h2>
+
+            <div class="message error" id="errorMessage"></div>
+            <div class="message success" id="successMessage"></div>
+
+            <div class="tabs">
+                <div class="tab active" id="loginTab">Login</div>
+                <div class="tab" id="registerTab">Cadastro</div>
+            </div>
+            <div class="tab-content active" id="loginContent">
+                <form class="login-form" id="loginForm">
+                    <input type="email" placeholder="E-mail" id="loginEmail" required>
+                    <input type="password" placeholder="Senha" id="loginPassword" required>
+                    <button type="submit">Entrar</button>
+                </form>
+                <div class="form-footer">
+                    Não tem uma conta? <a id="switchToRegister">Cadastre-se</a>
+                </div>
+            </div>
+
+            <div class="tab-content" id="registerContent">
+                <form class="login-form" id="registerForm">
+                    <input type="text" placeholder="Nome Completo" id="registerName" required>
+                    <input type="email" placeholder="E-mail" id="registerEmail" required>
+                    <input type="password" placeholder="Senha (minimo 6 caracteres)" id="registerPassword" required minlength="6">
+                    <input type="tel" placeholder="Telefone (opcional)" id="registerPhone">
+                    <button type="submit">Criar conta</button>
+                </form>
+                <div class="form-footer">
+                    Já tem conta? <a id="switchToLogin">Fazer Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel Administrativo -->
+    <div id="adminPanel" class="adminPanel">
+        <span class="admin-close" onclick="fecharPainelAdmin()">&times;</span>
+        <h2>Painel Administrativo - EcoClean</h2>
+
+        <div class="admin-controls">
+            <button class="admin-logout-btn" onclick="logoutAdmin()">Sair</button>
+        </div>
+
+        <div class="admin-section">
+            <h3>Gerenciamento de Agendamentos</h3>
+            <table class="adminTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Serviço</th>
+                        <th>Data/Hora</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="adminAppointmentsList">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-section">
+            <h3>Estatísticas</h3>
+            <div id="adminStats">
+                <p>Total de Agendamentos: <span id="totalAppointments">0</span></p>
+                <p>Pendentes: <span id="pendingAppointments">0</span></p>
+                <p>Concluídos: <span id="completedAppointments">0</span></p>
+                <p>Cancelados: <span id="cancelledAppointments">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Escurecer o fundo -->
+    <div id="adminOverlay" class="modal-overlay" onclick="fecharPainelAdmin()"></div>
+
+    <button id="adminAccessBtn" class="accessAdminBtn">Acesso Administrativo</button>
+    
+    <!--script javascript/--> 
+    <script src="script.js"></script>
+</body>
+
+<footer>
+        <div class="contatos" id="contato">
+            <h3 class="title">Informações de contato</h3>
+            <ul>
+                <li>
+                    <span class="icon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                    <span class="text">+55 (31)912345678</span>
+                </li>
+                <li>
+                    <span class="icon"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                    <span class="text">ecoclean@gmail.com</span>
+                </li>
+                <li>
+                    <span class="icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                    <span class="text">Itabira, Minas Gerais, Brasil</span>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</html>
